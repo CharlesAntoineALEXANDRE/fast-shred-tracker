@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fast Shred Tracker — Suivi de progression sportive</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <h1>🏋️ Fast Shred Tracker</h1>
+    <p class="subtitle">Suivi de progression, répétitions et discipline</p>
+  </header>
+
+  <section class="card" id="stats">
+    <div class="stat">
+      <span class="stat-value" id="statSessions">0</span>
+      <span class="stat-label">Séances totales</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="statReps">0</span>
+      <span class="stat-label">Répétitions totales</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="statStreak">0</span>
+      <span class="stat-label">Série actuelle (jours)</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="statBestStreak">0</span>
+      <span class="stat-label">Meilleure série</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="statDiscipline">0%</span>
+      <span class="stat-label">Discipline (30 derniers jours)</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Ajouter une séance</h2>
+    <form id="sessionForm">
+      <div class="form-row">
+        <label>
+          Date
+          <input type="date" id="inputDate" required>
+        </label>
+        <label>
+          Exercice
+          <input type="text" id="inputExercise" placeholder="Ex: Pompes, Squats..." required list="exerciseList">
+          <datalist id="exerciseList"></datalist>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          Séries
+          <input type="number" id="inputSets" min="1" value="3" required>
+        </label>
+        <label>
+          Répétitions / série
+          <input type="number" id="inputReps" min="1" value="10" required>
+        </label>
+        <label class="notes-label">
+          Notes
+          <input type="text" id="inputNotes" placeholder="Optionnel">
+        </label>
+      </div>
+      <button type="submit">Ajouter la séance</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-header-row">
+      <h2>Discipline — vue calendrier</h2>
+      <span class="hint">Les 12 dernières semaines, plus une case est foncée, plus il y a eu de répétitions ce jour-là</span>
+    </div>
+    <div id="heatmap" class="heatmap"></div>
+    <div class="heatmap-legend">
+      <span>Moins</span>
+      <span class="legend-swatch level-0"></span>
+      <span class="legend-swatch level-1"></span>
+      <span class="legend-swatch level-2"></span>
+      <span class="legend-swatch level-3"></span>
+      <span class="legend-swatch level-4"></span>
+      <span>Plus</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header-row">
+      <h2>Graphique de progression</h2>
+      <select id="exerciseFilter">
+        <option value="__all__">Toutes les répétitions (total/jour)</option>
+      </select>
+    </div>
+    <canvas id="progressChart" height="100"></canvas>
+  </section>
+
+  <section class="card">
+    <h2>Historique des séances</h2>
+    <div class="table-wrap">
+      <table id="sessionsTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Exercice</th>
+            <th>Séries</th>
+            <th>Reps/série</th>
+            <th>Total reps</th>
+            <th>Notes</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="sessionsBody"></tbody>
+      </table>
+      <p id="emptyState" class="empty-state">Aucune séance enregistrée pour le moment. Ajoute ta première séance ci-dessus !</p>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <button id="exportBtn" class="secondary">Exporter (JSON)</button>
+    <label class="secondary import-label">
+      Importer (JSON)
+      <input type="file" id="importInput" accept="application/json" hidden>
+    </label>
+    <button id="clearBtn" class="danger">Réinitialiser les données</button>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

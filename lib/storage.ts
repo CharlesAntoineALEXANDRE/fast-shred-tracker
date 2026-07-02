@@ -30,3 +30,19 @@ export function getRecentDates(n: number): string[] {
   }
   return dates
 }
+
+export function getAllDaysData(): DayData[] {
+  if (typeof window === 'undefined') return []
+  const days: DayData[] = []
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i)
+    if (!key || !key.startsWith(KEY_PREFIX)) continue
+    try {
+      const raw = localStorage.getItem(key)
+      if (raw) days.push(JSON.parse(raw) as DayData)
+    } catch {
+      // skip malformed entries
+    }
+  }
+  return days.sort((a, b) => a.date.localeCompare(b.date))
+}

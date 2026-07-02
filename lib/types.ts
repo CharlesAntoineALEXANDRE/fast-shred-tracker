@@ -4,6 +4,7 @@ export interface Entry {
   id: string
   title: string
   minutes: number
+  reps?: number
   createdAt: string
 }
 

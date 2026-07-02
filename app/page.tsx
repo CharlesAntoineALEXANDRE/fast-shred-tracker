@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { getDayData, saveDayData } from '@/lib/storage'
 import { DayData, Entry, SectionKey } from '@/lib/types'
@@ -104,6 +105,12 @@ export default function Home() {
             ⚡ Fast Shred Tracker
           </h1>
           <p className="text-gray-500 text-sm">Registre quotidien</p>
+          <Link
+            href="/sport"
+            className="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-emerald-400 bg-emerald-950 border border-emerald-900/50 px-3 py-1.5 rounded-full hover:opacity-90 transition-opacity"
+          >
+            📊 Progression Sport
+          </Link>
         </header>
 
         {/* Date navigation */}
@@ -171,6 +178,7 @@ export default function Home() {
               borderClass={sec.borderClass}
               entries={dayData[sec.key]}
               onUpdate={(entries) => updateSection(sec.key, entries)}
+              trackReps={sec.key === 'sport'}
             />
           ))}
         </div>
